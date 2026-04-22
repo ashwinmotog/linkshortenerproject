@@ -8,6 +8,8 @@ This document serves as the central reference for LLM agents working on this pro
 
 This is not optional. Every feature, component, API route, or database change has specific instructions in the `/docs` directory. Failure to consult these files first will result in non-compliant code.
 
+**NEVER USE `middleware.ts`** - This is deprecated in Next.js 16+ and specifically in this project. Use `proxy.ts` instead for any middleware-related functionality.
+
 ## Quick Start for AI Agents
 
 When working on this project, follow these instructions in order of priority:

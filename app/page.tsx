@@ -3,11 +3,13 @@
 import { useEffect } from 'react';
 import { useAuth } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
+import { useClerk } from '@clerk/nextjs';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const { userId, isLoaded } = useAuth();
+  const { session } = useClerk();
   const router = useRouter();
 
   useEffect(() => {
@@ -15,6 +17,16 @@ export default function Home() {
       router.push('/dashboard');
     }
   }, [userId, isLoaded, router]);
+
+  useEffect(() => {
+    if (session && !userId) {
+      // Session exists but useAuth hasn't updated yet, wait a moment and redirect
+      const timer = setTimeout(() => {
+        router.push('/dashboard');
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [session, userId, router]);
 
   if (!isLoaded) {
     return null;
@@ -51,20 +63,6 @@ export default function Home() {
               rel="noopener noreferrer"
             >
               Documentation
-            </a>
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="md:w-[158px]"
-            asChild
-          >
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learn More
             </a>
           </Button>
         </div>
