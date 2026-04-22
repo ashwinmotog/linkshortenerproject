@@ -2,23 +2,16 @@
 
 This document serves as the central reference for LLM agents working on this project. It establishes the coding standards, architectural patterns, and best practices that should be followed throughout development.
 
-## ⚠️ CRITICAL: Before Writing Any Code
-
-**YOU MUST READ THE RELEVANT DOCUMENTATION FILES IN `/docs` BEFORE GENERATING ANY CODE.**
-
-This is not optional. Every feature, component, API route, or database change has specific instructions in the `/docs` directory. Failure to consult these files first will result in non-compliant code.
-
 **NEVER USE `middleware.ts`** - This is deprecated in Next.js 16+ and specifically in this project. Use `proxy.ts` instead for any middleware-related functionality.
 
 ## Quick Start for AI Agents
 
 When working on this project, follow these instructions in order of priority:
 
-1. **ALWAYS read the relevant `/docs` file first** - Before writing ANY code, consult the appropriate documentation file
-2. **Always enforce TypeScript strict mode** - No implicit `any` types, explicit annotations required
-3. **Follow the established code structure** - Use the directory layout and conventions provided
-4. **Maintain consistency** - Match existing code patterns and styles
-5. **Prioritize accessibility and performance** - Security and user experience matter
+1. **Always enforce TypeScript strict mode** - No implicit `any` types, explicit annotations required
+2. **Follow the established code structure** - Use the directory layout and conventions provided
+3. **Maintain consistency** - Match existing code patterns and styles
+4. **Prioritize accessibility and performance** - Security and user experience matter
 
 ## Technology Stack
 
@@ -28,15 +21,6 @@ When working on this project, follow these instructions in order of priority:
 - **Database**: Drizzle ORM + Neon PostgreSQL
 - **Auth**: Clerk
 - **Linting**: ESLint 9
-
-## Documentation Structure
-
-**EVERY code generation task requires consulting the relevant documentation file FIRST.**
-
-All coding standards are organized into the `/docs` directory with the following files. Do not proceed with implementation until you have reviewed the appropriate file(s):
-
-- **[authentication.md](docs/authentication.md)** - Clerk authentication, protected routes, sign in/sign up modals - READ BEFORE implementing any auth-related code
-- **[ui-components.md](docs/ui-components.md)** - shadcn/ui component usage, no custom components - READ BEFORE creating any UI components
 
 
 ## Key Principles
@@ -181,7 +165,6 @@ npm run dev
 - **Components**: `components/` directory (organized by category)
 - **Database**: `db/` directory
 - **Utilities**: `lib/` directory
-- **Documentation**: `docs/` directory (this file and related guides)
 
 ---
 

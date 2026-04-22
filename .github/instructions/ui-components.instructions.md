@@ -1,3 +1,6 @@
+---
+description: Read this file before creating or modifying UI components in the project.
+---
 # UI Components Standards
 
 ## Overview
