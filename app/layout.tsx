@@ -34,6 +34,12 @@ export default function RootLayout({
         <ClerkProvider
           appearance={{
             theme: dark,
+            elements: {
+              primaryButtonPrimary:
+                "bg-[oklch(0.70_0.25_350)] hover:bg-[oklch(0.65_0.25_350)]",
+              primaryButtonDark:
+                "bg-[oklch(0.70_0.25_350)] hover:bg-[oklch(0.65_0.25_350)]",
+            },
           }}
         >
           <Header />
